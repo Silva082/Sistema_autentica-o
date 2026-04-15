@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header text-center">
+        <h3>Primeiro Acesso</h3>
+        <p class="mb-0">Por favor, defina sua nova senha</p>
+    </div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('primeiro_acesso') }}">
+            <div class="mb-3">
+                <label for="nova_senha" class="form-label">Nova Senha</label>
+                <input type="password" class="form-control" id="nova_senha" name="nova_senha" required minlength="6">
+                <small class="text-muted">Mínimo de 6 caracteres</small>
+            </div>
+            <div class="mb-3">
+                <label for="confirmar_senha" class="form-label">Confirmar Senha</label>
+                <input type="password" class="form-control" id="confirmar_senha" name="confirmar_senha" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Alterar Senha</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h3 class="mb-0">Dashboard</h3>
+    </div>
+    <div class="card-body">
+        <h4>Bem-vindo, {{ usuario.email }}!</h4>
+        <p>Você está acessando a área de relatórios críticos.</p>
+        
+        <div class="alert alert-info">
+            <h5>Informações do Usuário:</h5>
+            <ul>
+                <li>ID: {{ usuario.id }}</li>
+                <li>Status: {% if usuario.ativo %}Ativo{% else %}Inativo{% endif %}</li>
+                <li>Último acesso: {{ usuario.ultimo_login if usuario.ultimo_login else 'Primeiro acesso' }}</li>
+            </ul>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Relatórios Disponíveis</h5>
+                        <ul>
+                            <li>Relatório Financeiro</li>
+                            <li>Relatório de Vendas</li>
+                            <li>Relatório de Desempenho</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Ações</h5>
+                        <a href="{{ url_for('logout') }}" class="btn btn-danger w-100">Sair do Sistema</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
